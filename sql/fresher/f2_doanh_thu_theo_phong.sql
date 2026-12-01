@@ -1,0 +1,8 @@
+SELECT r.name AS room_name,
+       COUNT(DISTINCT s.id) AS so_suat,
+       COALESCE(SUM(CASE WHEN b.status = 'CONFIRMED' THEN b.total_amount ELSE 0 END), 0) AS doanh_thu
+FROM rooms r
+LEFT JOIN showtimes s ON s.room_id = r.id
+LEFT JOIN bookings b ON b.showtime_id = s.id
+GROUP BY r.id, r.name
+ORDER BY doanh_thu DESC, r.name ASC;
